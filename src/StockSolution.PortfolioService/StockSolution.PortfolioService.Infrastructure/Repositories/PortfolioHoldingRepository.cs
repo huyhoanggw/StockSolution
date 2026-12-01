@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using StockSolution.MarketDataService.Infrastructure;
 using StockSolution.PortfolioService.Application.Interfaces;
 using StockSolution.PortfolioService.Domain.Entities;
 using StockSolution.SharedLibrary.BaseRepository;
@@ -14,16 +15,20 @@ namespace StockSolution.PortfolioService.Infrastructure.Repositories
     public class PortfolioHoldingRepository : BaseRepositoryForSQL<PortfolioHolding>, IPortfolioHoldingRepository
     {
         private readonly DbContext _dbcontext;
+        private readonly MarketDataService.Infrastructure.MarketDataService.MarketDataServiceClient _client;
 
-        public PortfolioHoldingRepository(DbContext dbcontext) : base(dbcontext)
+        public PortfolioHoldingRepository(DbContext dbcontext, MarketDataService.Infrastructure.MarketDataService.MarketDataServiceClient client) : base(dbcontext)
         {
             _dbcontext = dbcontext;
+            _client = client;
 
         }
 
-        public Task<decimal> CheckCurrentPrice(string Symbol)
+        public async Task<decimal> CheckCurrentPrice(string Symbol)
         {
-            throw new NotImplementedException();
+            var reponse = _client.GetLatestStockPriceBySymbolAsync(new GetStockPriceRequest() { Symbol = Symbol });
+            if (reponse.IsFound == false) return -1;
+            return (decimal)reponse.Stock.Price;
         }
 
         public async Task<decimal> GetAveragePirce(Guid Id)
@@ -31,7 +36,7 @@ namespace StockSolution.PortfolioService.Infrastructure.Repositories
             return await _dbcontext.Set<PortfolioHolding>().AsNoTracking().Where(x => x.Id == Id).Select(x => x.AverageCost).FirstOrDefaultAsync();
         }
 
-        public async Task<decimal> GetFieldsQuanlityShares(Guid Id)
+        public async Task<decimal> GetFieldsQuantityShares(Guid Id)
         {
             return await _dbcontext.Set<PortfolioHolding>().AsNoTracking().Where(x => x.Id.Equals(Id)).Select(x => x.Quantity).FirstOrDefaultAsync();
         }

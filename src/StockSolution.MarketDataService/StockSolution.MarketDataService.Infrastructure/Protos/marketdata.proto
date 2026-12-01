@@ -1,0 +1,27 @@
+﻿syntax = "proto3";
+
+option csharp_namespace = "StockSolution.MarketDataService.Infrastructure";
+
+package MarketDataService;
+
+service MarketDataService 
+{
+	rpc GetLatestStockPriceBySymbolAsync (GetStockPriceRequest) returns (GetStockPriceReponse);
+}
+
+message GetStockPriceRequest
+{
+	string Symbol = 1 ; 
+}
+
+message GetStockPriceReponse
+{
+	bool is_found = 1;
+    StockInfo stock = 2;	
+}
+
+message StockInfo
+{
+	string Symbol = 1 ;
+	double Price = 2;
+	}
