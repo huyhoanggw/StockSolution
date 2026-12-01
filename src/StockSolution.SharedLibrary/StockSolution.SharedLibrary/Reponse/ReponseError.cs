@@ -11,5 +11,8 @@ namespace StockSolution.SharedLibrary.Reponse
         public ReponseError(string Message = null) : base(false, Message)
         {
         }
+        public ReponseError(T Data, string message) : base(false, Data, message)
+        {
+        }
     }
 }

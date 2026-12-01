@@ -1,7 +1,10 @@
-﻿using Microsoft.AspNetCore.Builder;
+﻿using Google.Protobuf.WellKnownTypes;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using StockSolution.MarketDataService.Application.IRepository;
+using StockSolution.MarketDataService.Infrastructure.Protos.Services;
 using StockSolution.MarketDataService.Infrastructure.Repositories;
 using StockSolution.SharedLibrary.DI;
 using System;
@@ -19,12 +22,19 @@ namespace StockSolution.MarketDataService.Infrastructure.DI
             services.AddSharedServices(config, config["MySeriLog:FileName"]!);
             services.AddScoped<IStockPriceRepository, StockPriceRepository>();
             services.AddScoped<IStockRepository, StockRepository>();
+
             return services;
         }
         public static IApplicationBuilder UseInfrastructurePolicies(this IApplicationBuilder app)
         {
             app.UseSharedPolicies();
+
             return app;
+        }
+        public static IEndpointRouteBuilder MapInfrastructrePolicies(this IEndpointRouteBuilder router)
+        {
+            router.MapGrpcService<MarketDataGrpcService>();
+            return router;
         }
     }
 }

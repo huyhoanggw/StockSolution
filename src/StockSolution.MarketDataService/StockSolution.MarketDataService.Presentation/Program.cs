@@ -34,7 +34,7 @@ namespace StockSolution.MarketDataService.Presentation
 
 
             app.MapControllers();
-
+            app.MapInfrastructrePolicies();
             app.Run();
         }
     }

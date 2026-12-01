@@ -1,15 +1,27 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
-  <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <Nullable>enable</Nullable>
-  </PropertyGroup>
+	<PropertyGroup>
+		<TargetFramework>net8.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+	</PropertyGroup>
 
-  <ItemGroup>
-    <ProjectReference Include="..\..\StockSolution.SharedLibrary\StockSolution.SharedLibrary\StockSolution.SharedLibrary.csproj" />
-    <ProjectReference Include="..\StockSolution.MarketDataService.Application\StockSolution.MarketDataService.Application.csproj" />
-    <ProjectReference Include="..\StockSolution.MarketDataService.Domain\StockSolution.MarketDataService.Domain.csproj" />
-  </ItemGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\..\StockSolution.SharedLibrary\StockSolution.SharedLibrary\StockSolution.SharedLibrary.csproj" />
+		<ProjectReference Include="..\StockSolution.MarketDataService.Application\StockSolution.MarketDataService.Application.csproj" />
+		<ProjectReference Include="..\StockSolution.MarketDataService.Domain\StockSolution.MarketDataService.Domain.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Grpc.AspNetCore" Version="2.85.0" />
+		<PackageReference Include="Grpc.Tools" Version="2.85.0">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+	</ItemGroup>
+
+	<ItemGroup>
+		<Protobuf Include="Protos/marketdata.proto" GrpcServices="Server" />
+	</ItemGroup>
 
 </Project>
