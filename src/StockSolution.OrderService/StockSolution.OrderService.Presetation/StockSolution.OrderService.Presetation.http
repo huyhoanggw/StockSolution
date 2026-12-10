@@ -1,0 +1,6 @@
+@StockSolution.OrderService.Presetation_HostAddress = http://localhost:5079
+
+GET {{StockSolution.OrderService.Presetation_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

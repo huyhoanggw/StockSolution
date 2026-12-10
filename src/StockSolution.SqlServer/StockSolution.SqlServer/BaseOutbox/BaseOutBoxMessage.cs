@@ -10,6 +10,7 @@ namespace StockSolution.SqlServer.BaseOutbox
     {
         public Guid Id { get; set; }
         public string Payload { get; set; } = null!;
+        public string Topic { get; set; } = null!;
         public string Type { get; set; } = null!;
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 

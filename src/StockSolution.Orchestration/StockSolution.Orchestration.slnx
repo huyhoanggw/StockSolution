@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="../StockSolution.Messaging/StockSolution.Messaging/StockSolution.Messaging.csproj" />
   <Project Path="../StockSolution.SharedLibrary/StockSolution.SharedLibrary/StockSolution.SharedLibrary.csproj" />
   <Project Path="../StockSolution.SqlServer/StockSolution.SqlServer/StockSolution.SqlServer.csproj" />
   <Project Path="StockSolution.Orchestration.Application/StockSolution.Orchestration.Application.csproj" />

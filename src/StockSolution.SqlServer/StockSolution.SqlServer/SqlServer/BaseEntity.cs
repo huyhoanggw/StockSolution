@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace StockSolution.SharedLibrary.SqlServer
+namespace StockSolution.SqlServer
 {
     public class BaseEntity
     {
