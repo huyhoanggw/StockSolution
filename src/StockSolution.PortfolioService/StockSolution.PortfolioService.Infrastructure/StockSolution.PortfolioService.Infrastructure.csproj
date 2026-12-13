@@ -7,6 +7,8 @@
 	</PropertyGroup>
 
 	<ItemGroup>
+		<PackageReference Include="Grpc.AspNetCore" Version="2.85.0" />
+		<PackageReference Include="Grpc.AspNetCore.Server" Version="2.85.0" />
 		<PackageReference Include="Grpc.Net.ClientFactory" Version="2.85.0" />
 		<PackageReference Include="Grpc.Tools" Version="2.85.0">
 			<PrivateAssets>all</PrivateAssets>
@@ -29,6 +31,8 @@
 		<ProjectReference Include="..\..\StockSolution.SqlServer\StockSolution.SqlServer\StockSolution.SqlServer.csproj" />
 		<ProjectReference Include="..\StockSolution.PortfolioService.Application\StockSolution.PortfolioService.Application.csproj" />
 		<Protobuf Include="..\..\StockSolution.MarketDataService\StockSolution.MarketDataService.Infrastructure\Protos\marketdata.proto" GrpcServices="Client" Link="Protos\marketdata.proto" />
+		<Protobuf Include="Grpc\Protos\portfolio.proto"
+				  GrpcServices="Server" />
 	</ItemGroup>
 
 </Project>

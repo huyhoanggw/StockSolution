@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace StockSolution.PortfolioService.Domain.Entities
 {
-    public class PortfolioHolding : SharedLibrary.SqlServer.BaseEntity
+    public class PortfolioHolding : SqlServer.BaseEntity
     {
         public Guid PorfolioId { get; set; }
         public Portfolio Portfolio { get; set; }

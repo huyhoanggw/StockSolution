@@ -20,6 +20,11 @@ namespace StockSolution.PortfolioService.Infrastructure.Repositories
             _dbcontext = dbcontext;
         }
 
+        public Task<Portfolio> GetPortfolioByUserIdAndPortfolioId(Guid UserId, Guid PortfolioId)
+        {
+            return _dbcontext.Set<Portfolio>().FirstOrDefaultAsync(x => x.UserId.Equals(UserId) && x.Id.Equals(PortfolioId)) ?? Task.FromResult<Portfolio>(null);
+        }
+
         public async Task<IEnumerable<Portfolio>> GetPortfoliosByUserId(Guid UserId)
         {
             return await _dbcontext.Set<Portfolio>().Where(x => x.UserId.Equals(UserId)).ToListAsync();

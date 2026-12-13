@@ -1,0 +1,29 @@
+﻿syntax = "proto3";
+
+option csharp_namespace = "StockSolution.PortfolioService.Infrastructure.Grpc.Protos";
+
+package portfolio_service;
+
+service PortfolioServiceGrpc
+{
+    rpc GetPortfolioByUserIdAndPortfolioId (GetPortfolioByUserIdAndPortfolioIdRequest)
+        returns (GetPortfolioByUserIdAndPortfolioIdResponse);
+}
+
+message GetPortfolioByUserIdAndPortfolioIdRequest
+{
+    string portfolio_id = 1;
+    string user_id = 2;
+}
+
+message GetPortfolioByUserIdAndPortfolioIdResponse
+{
+    bool is_found = 1;
+    PortfolioInfo portfolio = 2;
+}
+
+message PortfolioInfo
+{
+    string user_id = 1;
+    string portfolio_id = 2;
+}

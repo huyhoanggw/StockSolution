@@ -1,5 +1,6 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Http;
+using StockSolution.OrderService.Application.Abstractions.PortfolioServiceGrpc;
 using StockSolution.OrderService.Application.IRepository;
 using StockSolution.SharedLibrary.Dtos.Order;
 using StockSolution.SharedLibrary.Interfaces;
@@ -12,12 +13,18 @@ using System.Threading.Tasks;
 
 namespace StockSolution.OrderService.Application.Feature.Commands.Order.Create
 {
-    public class CreateOrderCommandHandler(IOrderRepository orderRepository, IUnitOfWork unitOfwork, IHttpContextAccessor httpcontextAccessor) : IRequestHandler<CreateOrderCommand, ReponseResult<CreateOrderDto>>
+    public class CreateOrderCommandHandler(IOrderRepository orderRepository,
+        IUnitOfWork unitOfwork, IHttpContextAccessor httpcontextAccessor, IPortfolioServiceGrpc portfolioGrpc) : IRequestHandler<CreateOrderCommand, ReponseResult<CreateOrderDto>>
     {
         public async Task<ReponseResult<CreateOrderDto>> Handle(CreateOrderCommand request, CancellationToken cancellationToken)
         {
             var userId = httpcontextAccessor.HttpContext.User?.FindFirst("uid")?.Value ?? httpcontextAccessor.HttpContext.User?.FindFirst("sub")?.Value
               ?? httpcontextAccessor.HttpContext.User?.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+            var existPortfolio = await portfolioGrpc.CheckExistPortfolioByIdAndUserIdAsync(request.PortfolioId, Guid.Parse(userId));
+            if (!existPortfolio)
+            {
+                return new ReponseError<CreateOrderDto>("Portfolio not found");
+            }
             var order = new StockSolution.OrderService.Domain.Entities.Order
             {
                 UserId = Guid.TryParse(userId, out var parsedUserId) ? parsedUserId : Guid.Empty,
