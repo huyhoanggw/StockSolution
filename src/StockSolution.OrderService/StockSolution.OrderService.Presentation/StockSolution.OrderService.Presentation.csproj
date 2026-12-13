@@ -8,11 +8,14 @@
 	</PropertyGroup>
 
 	<ItemGroup>
+		<PackageReference Include="MediatR" Version="15.0.0" />
 		<PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
 	</ItemGroup>
 
 	<ItemGroup>
 		<ProjectReference Include="..\..\StockSolution.SharedLibrary\StockSolution.SharedLibrary\StockSolution.SharedLibrary.csproj" />
+		<ProjectReference Include="..\StockSolution.OrderService.Application\StockSolution.OrderService.Application.csproj" />
+		<ProjectReference Include="..\StockSolution.OrderService.Infrastructure\StockSolution.OrderService.Infrastructure.csproj" />
 	</ItemGroup>
 
 </Project>

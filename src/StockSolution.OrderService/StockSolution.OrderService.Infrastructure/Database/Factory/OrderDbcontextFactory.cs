@@ -15,8 +15,10 @@ namespace StockSolution.OrderService.Infrastructure.Database.Factory
         {
             var dicCurrent = Directory.GetCurrentDirectory();
             var fullPath = Path.GetFullPath("../StockSolution.OrderService.Presentation/appsettings.json", dicCurrent);
+
             var config = new ConfigurationBuilder().AddJsonFile(fullPath).AddUserSecrets("53fdc693-eb99-45a0-bc91-f6a1352f692a").Build();
-            var options = new DbContextOptionsBuilder<OrderDbcontext>().UseSqlServer(config.GetConnectionString("OrderServiceConnection")).Options;
+            // Console.WriteLine($"fullpath: {fullPath}, dicCurrent: {dicCurrent},Connectionstring: {config.GetConnectionString("DefaultConnection")}");
+            var options = new DbContextOptionsBuilder<OrderDbcontext>().UseSqlServer(config.GetConnectionString("DefaultConnection")).Options;
             return new OrderDbcontext(options);
         }
     }

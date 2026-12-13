@@ -1,4 +1,7 @@
 
+using StockSolution.OrderService.Application.DI;
+using StockSolution.OrderService.Infrastructure.DI;
+
 namespace StockSolution.OrderService.Presetation
 {
     public class Program
@@ -8,7 +11,8 @@ namespace StockSolution.OrderService.Presetation
             var builder = WebApplication.CreateBuilder(args);
 
             // Add services to the container.
-
+            builder.Services.AddContainerInfrastructure(builder.Configuration, typeof(Program).Assembly.GetName().Name!);
+            builder.Services.AddContainerApplication();
             builder.Services.AddControllers();
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
             builder.Services.AddEndpointsApiExplorer();

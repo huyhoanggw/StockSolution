@@ -4,5 +4,5 @@
   <Project Path="StockSolution.OrderService.Application/StockSolution.OrderService.Application.csproj" />
   <Project Path="StockSolution.OrderService.Domain/StockSolution.OrderService.Domain.csproj" />
   <Project Path="StockSolution.OrderService.Infrastructure/StockSolution.OrderService.Infrastructure.csproj" />
-  <Project Path="StockSolution.OrderService.Presetation/StockSolution.OrderService.Presentation.csproj" />
+  <Project Path="StockSolution.OrderService.Presentation/StockSolution.OrderService.Presentation.csproj" />
 </Solution>
