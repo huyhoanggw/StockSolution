@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.Configuration;
+﻿using Microsoft.AspNetCore.Builder;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using StockSolution.OrderService.Application.Abstractions.PortfolioServiceGrpc;
 using StockSolution.OrderService.Application.IRepository;
@@ -25,6 +26,11 @@ namespace StockSolution.OrderService.Infrastructure.DI
             services.AddScoped<IPortfolioServiceGrpc, PortfolioServiceGrpc>();
             services.AddScoped<IOrderRepository, OrderRepository>();
             return services;
+        }
+        public static IApplicationBuilder UsePoliciesInfrastructure(this IApplicationBuilder app)
+        {
+            app.UseSharedPolicies();
+            return app;
         }
     }
 }

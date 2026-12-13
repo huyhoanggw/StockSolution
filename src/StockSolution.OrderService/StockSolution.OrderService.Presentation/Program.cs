@@ -20,6 +20,7 @@ namespace StockSolution.OrderService.Presetation
 
             var app = builder.Build();
 
+            app.UsePoliciesInfrastructure();
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
             {

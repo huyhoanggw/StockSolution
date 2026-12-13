@@ -1,0 +1,6 @@
+@StockSolution.WalletService.Presentation_HostAddress = http://localhost:5236
+
+GET {{StockSolution.WalletService.Presentation_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
