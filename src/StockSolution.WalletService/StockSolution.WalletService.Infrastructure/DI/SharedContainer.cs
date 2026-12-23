@@ -1,8 +1,11 @@
-﻿using Microsoft.Extensions.Configuration;
+﻿using Microsoft.AspNetCore.Builder;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using StockSolution.SharedLibrary.DI;
 using StockSolution.SqlServer.DI;
+using StockSolution.WalletService.Application.Abtractions.IRepositories;
 using StockSolution.WalletService.Infrastructure.Database;
+using StockSolution.WalletService.Infrastructure.Repository;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -17,7 +20,17 @@ namespace StockSolution.WalletService.Infrastructure.DI
         {
             services.AddSharedServices(config, fileName);
             services.AddSqlserverUnitOfWork<WalletDbContext>(config);
+            services.AddScoped<IWalletRepository, WalletRepository>();
+            services.AddScoped<IWalletReservationRepository, WalletReservationRepository>();
+            services.AddScoped<IWalletTransactionRepository, WalletTransactionRepository>();
+
+
             return services;
+        }
+        public static IApplicationBuilder UseInfrastructurePolicies(this IApplicationBuilder builder)
+        {
+            builder.UseSharedPolicies();
+            return builder;
         }
     }
 }

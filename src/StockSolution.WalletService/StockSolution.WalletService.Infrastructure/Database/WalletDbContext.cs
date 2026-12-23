@@ -32,7 +32,7 @@ namespace StockSolution.WalletService.Infrastructure.Database
                 options.HasMany(x => x.WalletTransactions).WithOne(x => x.Wallet).HasForeignKey(x => x.WalletId);
             }
           );
-            modelBuilder.Entity<WalletReservation>(options =>
+            modelBuilder.Entity<WalletTransaction>(options =>
             {
                 options.HasKey(x => x.Id);
                 options.Property(x => x.Amount).HasPrecision(18, 2);
@@ -46,7 +46,7 @@ namespace StockSolution.WalletService.Infrastructure.Database
             });
         }
         public DbSet<Wallet> Wallet { get; set; }
-        public DbSet<WalletReservation> WalletReservation { get; set; }
+        public DbSet<WalletTransaction> WalletReservation { get; set; }
         public DbSet<WalletTransaction> WalletTransaction { get; set; }
     }
 }

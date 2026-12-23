@@ -15,7 +15,7 @@ namespace StockSolution.WalletService.Domain.Entities
         public string Currency { get; set; } = "VND";
         public byte[] RowVersion { get; set; } = [];
         public DateTime UpdatedAt { get; set; }
-        public ICollection<WalletReservation> WalletReservations { get; set; } = new List<WalletReservation>();
+        public ICollection<WalletTransaction> WalletReservations { get; set; } = new List<WalletTransaction>();
 
         public ICollection<WalletTransaction> WalletTransactions { get; set; } = new List<WalletTransaction>();
     }
