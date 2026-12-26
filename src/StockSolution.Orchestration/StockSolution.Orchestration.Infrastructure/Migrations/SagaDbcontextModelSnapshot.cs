@@ -22,6 +22,27 @@ namespace StockSolution.Orchestration.Infrastructure.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("StockSolution.Orchestration.Domain.Entities.InBoxMessage", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Consumer")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateTime>("ProcessAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Id", "Consumer")
+                        .IsUnique();
+
+                    b.ToTable("InBoxMessages");
+                });
+
             modelBuilder.Entity("StockSolution.Orchestration.Domain.Entities.OutBoxMessage", b =>
                 {
                     b.Property<Guid>("Id")
@@ -40,6 +61,10 @@ namespace StockSolution.Orchestration.Infrastructure.Migrations
 
                     b.Property<DateTime?>("ProcessedAt")
                         .HasColumnType("datetime2");
+
+                    b.Property<string>("Topic")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Type")
                         .IsRequired()

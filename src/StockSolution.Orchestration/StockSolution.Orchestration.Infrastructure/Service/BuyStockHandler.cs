@@ -32,7 +32,8 @@ namespace StockSolution.Orchestration.Infrastructure.Service
         public Task StartAsync(OrderCreatedEvent message, CancellationToken cancellationToken)
         {
             using var transaction = sagaDbcontext.Database.BeginTransaction();
-            var alreadyProcessed = sagaDbcontext.OutBoxMessages.AnyAsync(x => x.)
+            //     var alreadyProcessed = sagaDbcontext.OutBoxMessages.AnyAsync(x => x.Id);
+            return Task.CompletedTask;
         }
     }
 }

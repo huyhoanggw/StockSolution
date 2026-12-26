@@ -37,10 +37,15 @@ namespace StockSolution.Orchestration.Infrastructure.Database
                 options.Property(x => x.Payload).IsRequired();
                 options.HasIndex(x => x.ProcessedAt);
             });
+            modelBuilder.Entity<InBoxMessage>(options =>
+            {
+                options.HasIndex(x => new { x.Id, x.Consumer }).IsUnique();
+            });
 
         }
 
         public DbSet<StockSaga> StockSagas { get; set; }
         public DbSet<OutBoxMessage> OutBoxMessages { get; set; }
+        public DbSet<InBoxMessage> InBoxMessages { get; set; }
     }
 }
