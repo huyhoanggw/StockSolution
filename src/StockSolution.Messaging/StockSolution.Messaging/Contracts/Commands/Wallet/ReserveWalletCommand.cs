@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace StockSolution.SharedLibrary.Commands.Wallet
+namespace StockSolution.Messaging.Contracts.Commands.Wallet
 {
     public record ReserveWalletCommand(
     Guid OrderId,

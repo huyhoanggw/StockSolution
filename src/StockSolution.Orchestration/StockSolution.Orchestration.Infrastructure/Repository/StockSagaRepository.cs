@@ -1,7 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using StockSolution.Orchestration.Application.IRepositories;
 using StockSolution.Orchestration.Domain.Entities;
-using StockSolution.SharedLibrary.BaseRepository;
+using StockSolution.SqlServer.BaseRepository;
 using System;
 using System.Collections.Generic;
 using System.Linq;

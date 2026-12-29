@@ -12,12 +12,31 @@ namespace StockSolution.Messaging.DI
 {
     public static class DependencyInjection
     {
-        public static IServiceCollection AddKafka(this IServiceCollection services)
+        public static IServiceCollection AddKafka(this IServiceCollection services, string[] topics, string groupId)
         {
             services.AddSingleton<IKafkaProducer, KafkaProducer>();
-            services.AddSingleton<IKafkaConsumer, KafkaConsumer>();
-            services.AddHostedService<KafkaConsumer>();
+            services.AddSingleton<KafkaConsumer>(sp =>
+            {
+
+                var scope = sp.GetRequiredService<IServiceScopeFactory>();
+                return new KafkaConsumer(topics, groupId, scope);
+            });
+            services.AddSingleton<IKafkaConsumer>(sp =>
+           {
+               return sp.GetRequiredService<KafkaConsumer>();
+           });
+
+            services.AddHostedService<KafkaConsumer>(sp =>
+            {
+                return sp.GetRequiredService<KafkaConsumer>();
+            });
+            services.AddSingleton<IEventDispatcher, EventDispatcher>();
             return services;
+        }
+
+        public static IServiceScopeFactory kafkaPolicies(this IServiceScopeFactory _scope)
+        {
+            return _scope;
         }
     }
 }

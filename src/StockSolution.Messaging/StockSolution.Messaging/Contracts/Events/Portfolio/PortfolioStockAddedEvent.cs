@@ -4,9 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace StockSolution.SharedLibrary.Commands.Order
+namespace StockSolution.Messaging.Contracts.Events.Portfolio
 {
-    public record ExecuteOrderCommand(
-      Guid OrderId
-  );
+    internal class PortfolioStockAddedEvent
+    {
+    }
 }

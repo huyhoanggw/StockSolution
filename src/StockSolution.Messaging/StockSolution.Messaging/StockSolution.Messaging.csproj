@@ -12,6 +12,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\StockSolution.MarketDataService\StockSolution.MarketDataService.Domain\StockSolution.MarketDataService.Domain.csproj" />
     <ProjectReference Include="..\..\StockSolution.SharedLibrary\StockSolution.SharedLibrary\StockSolution.SharedLibrary.csproj" />
   </ItemGroup>
 

@@ -6,7 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace StockSolution.SharedLibrary.SqlServer
+namespace StockSolution.SqlServer.SqlServer
 {
     public class UnitOfWork<TContext> : IUnitOfWork where TContext : DbContext
     {

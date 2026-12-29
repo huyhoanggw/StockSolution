@@ -1,4 +1,5 @@
 ﻿using Confluent.Kafka;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using StockSolution.Messaging.Abstractions;
@@ -14,9 +15,9 @@ namespace StockSolution.Messaging.Kafka
 {
     public class KafkaConsumer : BackgroundService, IKafkaConsumer
     {
-        private readonly IEventHandler _handle;
+        private readonly IServiceScopeFactory _scopeFactory;
         public IConsumer<string, string> _consumer;
-        public KafkaConsumer(string[] topics, string groupId, IEventHandler handle)
+        public KafkaConsumer(string[] topics, string groupId, IServiceScopeFactory scopeFactory)
         {
             var config = new ConsumerConfig
             {
@@ -24,9 +25,9 @@ namespace StockSolution.Messaging.Kafka
                 GroupId = groupId,
                 AutoOffsetReset = AutoOffsetReset.Earliest
             };
+            _scopeFactory = scopeFactory;
             _consumer = new ConsumerBuilder<string, string>(config).Build();
             _consumer.Subscribe(topics);
-            _handle = handle;
         }
         public async Task ConsumerAsync(CancellationToken cancellationToken)
         {
@@ -38,8 +39,16 @@ namespace StockSolution.Messaging.Kafka
 
                     var consumerResult = _consumer.Consume(cancellationToken);
                     if (consumerResult is null) continue;
-                    // var message = JsonSerializer.Deserialize<T>(consumerResult.Message.Value);
-                    await _handle.HandleAsync(consumerResult, cancellationToken);
+
+                    using var scope = _scopeFactory.CreateScope();
+                    var dispatcher = scope.ServiceProvider.GetRequiredService<IEventDispatcher>();
+                    using var document = JsonDocument.Parse(consumerResult.Message.Value);
+                    var messageType = document.RootElement.GetProperty("messageType").GetString();
+                    if (string.IsNullOrEmpty(messageType))
+                    {
+                        throw new Exception("Miss messageType");
+                    }
+                    await dispatcher.DispatcherAsync(messageType, consumerResult.Message.Value, cancellationToken);
                     _consumer.Commit(consumerResult);
 
                 }

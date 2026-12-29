@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace StockSolution.SharedLibrary.Commands.Porfolio
+namespace StockSolution.Messaging.Contracts.Commands.Portfolio
 {
     public record AddStockToPortfolioCommand(
      Guid OrderId,

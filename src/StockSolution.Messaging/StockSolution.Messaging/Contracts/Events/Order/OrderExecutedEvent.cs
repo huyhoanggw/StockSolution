@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace StockSolution.SharedLibrary.Events.Order
+namespace StockSolution.Messaging.Contracts.Events.Order
 {
     public record OrderExecutedEvent(
      Guid OrderId

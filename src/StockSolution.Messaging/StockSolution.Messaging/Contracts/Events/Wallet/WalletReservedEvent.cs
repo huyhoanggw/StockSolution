@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace StockSolution.SharedLibrary.Events.Wallet
+namespace StockSolution.Messaging.Contracts.Events.Wallet
 {
     public record WalletReservedEvent(
     Guid OrderId,

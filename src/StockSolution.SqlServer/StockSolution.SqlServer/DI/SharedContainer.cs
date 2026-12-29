@@ -2,7 +2,7 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using StockSolution.SharedLibrary.Interfaces;
-using StockSolution.SharedLibrary.SqlServer;
+using StockSolution.SqlServer.SqlServer;
 using System;
 using System.Collections.Generic;
 using System.Data;

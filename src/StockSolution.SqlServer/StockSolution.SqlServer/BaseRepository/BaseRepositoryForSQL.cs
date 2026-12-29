@@ -9,7 +9,7 @@ using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace StockSolution.SharedLibrary.BaseRepository
+namespace StockSolution.SqlServer.BaseRepository
 {
     public class BaseRepositoryForSQL<T> : IGenericInterface<T> where T : class
     {
